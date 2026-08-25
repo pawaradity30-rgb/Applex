@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#07120f">
+<title>RECLAIM — Do More. Scroll Less.</title>
+<style>
+:root{--bg:#f5f8f3;--panel:#ffffff;--panel2:#eef7f0;--mint:#38b878;--mint2:#168a58;--text:#17352a;--muted:#70857c;--line:#dce9e1;--danger:#d95b52}
+*{box-sizing:border-box}body{margin:0;background:#e8eee9;color:var(--text);font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+button,input{font:inherit}.app{max-width:430px;min-height:100vh;margin:auto;background:radial-gradient(circle at 50% -10%,#ffffff 0,#f4f8f4 48%,#eaf1ec 100%);position:relative;overflow:hidden}
+header{padding:22px 20px 8px;display:flex;align-items:center;justify-content:space-between}.brand{display:flex;align-items:center;gap:9px;font-weight:900;letter-spacing:2px}.mark{width:31px;height:31px;border-radius:10px;background:linear-gradient(135deg,#55d99a,#2fae76);color:#083a27;display:grid;place-items:center;font-weight:1000}.bell{width:38px;height:38px;border:1px solid var(--line);background:#ffffff;border-radius:13px;color:white}
+main{padding:10px 18px 105px}.greet{font-size:13px;color:var(--muted);margin-top:8px}.name{font-size:27px;font-weight:900;margin:3px 0 17px}.quote{display:inline-block;padding:8px 11px;border:1px solid #1d4939;background:#edf8f1;border-radius:999px;font-size:11px;color:#bdebd3}
+.energy{margin-top:17px;background:linear-gradient(145deg,#0d261d,#091713);border:1px solid #1d4939;border-radius:25px;padding:18px;box-shadow:0 12px 35px #244b3a18}.energyTop{display:flex;justify-content:space-between}.label{font-size:11px;font-weight:900;letter-spacing:.8px;color:#9fb6ad}.ring{width:150px;height:150px;margin:12px auto 2px;border-radius:50%;background:conic-gradient(var(--mint) 0 230deg,#163a2e 230deg 360deg);display:grid;place-items:center;box-shadow:0 0 32px #69f0b033}.ring:before{content:"";position:absolute;width:116px;height:116px;border-radius:50%;background:#ffffff}.ringIn{position:relative;text-align:center}.ringIn b{font-size:37px;display:block}.ringIn span{font-size:10px;color:var(--mint2);letter-spacing:1px}.earnrow{display:flex;justify-content:space-between;border-top:1px solid var(--line);padding-top:13px;margin-top:11px}.earnrow div{font-size:12px;color:var(--muted)}.earnrow b{display:block;color:white;font-size:13px}.green{color:var(--mint)!important}
+.primary{width:100%;border:0;border-radius:16px;padding:15px;background:linear-gradient(90deg,#62e9aa,#8ff5c5);color:#083a27;font-weight:1000;margin-top:14px;box-shadow:0 8px 24px #69f0b02c}.secondary{width:100%;border:1px solid #265443;border-radius:16px;padding:13px;background:#f0f8f3;color:var(--mint2);font-weight:900;margin-top:9px}
+.section{display:flex;justify-content:space-between;align-items:center;margin:23px 3px 10px}.section b{font-size:13px;letter-spacing:1px}.section span{font-size:11px;color:var(--mint)}
+.card{background:#ffffff;border:1px solid var(--line);border-radius:20px;padding:14px}.appRow{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}.appRow:last-child{border:0}.appIcon{width:42px;height:42px;border-radius:13px;background:#142a22;display:grid;place-items:center;font-size:20px}.appName{font-weight:800;font-size:14px}.small{font-size:11px;color:var(--muted);margin-top:3px}.appRight{margin-left:auto;text-align:right}.bar{width:92px;height:6px;background:#dcebe2;border-radius:9px;margin-top:6px}.bar i{display:block;height:100%;background:var(--mint);border-radius:9px}.locked{color:var(--danger)!important}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px}.mini{padding:14px;background:#ffffff;border:1px solid var(--line);border-radius:18px}.mini .num{font-size:23px;font-weight:950}.mini .small{margin-top:4px}
+nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:min(430px,100%);z-index:20;display:grid;grid-template-columns:repeat(4,1fr);padding:10px 12px calc(12px + env(safe-area-inset-bottom));background:#ffffffee;backdrop-filter:blur(18px);border-top:1px solid #17372c}nav button{border:0;background:none;color:#718b81;font-size:10px;font-weight:800}nav .navIcon{font-size:21px;display:block;margin-bottom:3px}nav .active{color:var(--mint)}
+.fab{position:absolute;left:50%;top:-27px;transform:translateX(-50%);width:55px;height:55px;border-radius:19px;border:4px solid #06100e;background:var(--mint);color:#083a27;font-size:25px;font-weight:1000}
+.screen{display:none}.screen.active{display:block}
+.overlay{position:fixed;inset:0;background:#17352a55;z-index:50;display:none;align-items:flex-end}.sheet{width:min(430px,100%);max-height:92vh;overflow:auto;background:#091712;border:1px solid #1a4436;border-radius:28px 28px 0 0;padding:21px 18px calc(25px + env(safe-area-inset-bottom));box-shadow:0 -20px 60px #244b3a22}.x{float:right;background:#edf5f0;border:0;color:white;border-radius:12px;width:38px;height:38px}.lockIcon{font-size:55px;margin-top:6px}.sheet h1{font-size:26px;margin:8px 0}.challenge{display:flex;align-items:center;gap:13px;padding:14px;background:#f2f8f4;border:1px solid #1b3d31;border-radius:18px;margin:9px 0;cursor:pointer}.chIcon{font-size:29px}.chText b{display:block}.chText span{font-size:11px;color:var(--muted)}
+.exercise{text-align:center}.rep{font-size:54px;font-weight:1000;margin:16px}.camera{height:230px;border:1px solid #245642;border-radius:24px;background:radial-gradient(circle at 50% 40%,#174b37,#07110e 60%);display:grid;place-items:center;font-size:74px;box-shadow:inset 0 0 45px #0007}.hint{font-size:12px;color:var(--muted);margin:10px 0}.input{width:100%;background:#f8fbf8;border:1px solid #245642;color:white;padding:15px;border-radius:15px;outline:none}.result{text-align:center;padding:25px}.check{font-size:80px;color:var(--mint);text-shadow:0 0 24px #38b87833}.reward{display:grid;grid-template-columns:1fr 1fr;gap:10px}.reward div{background:#eef8f2;border:1px solid #245642;border-radius:16px;padding:13px}.reward b{font-size:22px;display:block}.achievement{display:flex;gap:12px;align-items:center;padding:13px 0;border-bottom:1px solid var(--line)}.badge{width:45px;height:45px;border-radius:15px;background:#e3f3ea;display:grid;place-items:center;font-size:23px}
+
+
+/* WORLD-CLASS LIGHT THEME */
+body{letter-spacing:.02px}
+.app{background:
+ radial-gradient(circle at 90% 0%,#dff8e9 0,transparent 25%),
+ radial-gradient(circle at -10% 28%,#e7f5ff 0,transparent 22%),
+ linear-gradient(180deg,#fbfdfb 0,#f3f7f4 100%);
+ box-shadow:0 0 70px rgba(29,73,52,.13)}
+header{padding:24px 20px 8px}
+.brand{font-size:17px;letter-spacing:2.4px}
+.mark{box-shadow:0 9px 22px rgba(45,184,118,.25)}
+.bell{background:rgba(255,255,255,.82);box-shadow:0 5px 18px rgba(30,70,52,.07)}
+.greet{font-size:11px;font-weight:900;letter-spacing:1.5px;color:#5c756b}
+.name{font-size:30px;letter-spacing:-.8px}
+.quote{background:rgba(255,255,255,.78);box-shadow:0 7px 20px rgba(37,85,61,.06);font-weight:700}
+.energy{background:linear-gradient(145deg,#ffffff,#f1faf5);border:1px solid #d4eadc;box-shadow:0 20px 50px rgba(31,93,61,.11)}
+.energy:after{content:"";position:absolute;width:160px;height:160px;border-radius:50%;right:-80px;top:-90px;background:#d9f6e6;opacity:.9}
+.ring{box-shadow:0 14px 35px rgba(56,184,120,.18)}
+.card,.mini{background:rgba(255,255,255,.84);box-shadow:0 10px 30px rgba(38,78,60,.065);border-color:#dceae2}
+.section{margin-top:25px}
+.section b{letter-spacing:1.3px}
+.appRow{border-color:#e7eee9}
+.appIcon{background:#edf7f1;box-shadow:inset 0 0 0 1px #dcece3}
+.challenge{background:linear-gradient(135deg,#ffffff,#f5faf7);border-color:#dceae2;box-shadow:0 7px 20px rgba(38,78,60,.055)}
+.challenge:hover{transform:translateY(-2px);box-shadow:0 13px 26px rgba(38,120,80,.10)}
+.chIcon{width:42px;height:42px;border-radius:14px;background:#e6f7ed;display:grid;place-items:center}
+.primary{background:linear-gradient(100deg,#39b978,#67dba1);box-shadow:0 12px 28px rgba(56,184,120,.23);position:relative;overflow:hidden}
+.primary:after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 20%,rgba(255,255,255,.38) 48%,transparent 70%);transform:translateX(-120%);animation:shine 4s infinite}
+@keyframes shine{55%,100%{transform:translateX(120%)}}
+.secondary{background:#fff;border-color:#d6e8de;box-shadow:0 7px 18px rgba(38,78,60,.055)}
+nav{background:rgba(255,255,255,.90);border-top-color:#dceae2;box-shadow:0 -12px 30px rgba(37,76,57,.08)}
+nav button{color:#789087}
+nav .active{color:#25a86c}
+.camera{background:radial-gradient(circle at 50% 35%,#d9f6e6,#f6fbf8 60%);border-color:#c9e5d6}
+.sheet{background:linear-gradient(180deg,#ffffff,#f5faf7);border-color:#d9eae1}
+.x{background:#eef7f1;color:#204b38}
+.reward div{background:linear-gradient(135deg,#f1fbf5,#ffffff);border-color:#d7eadf}
+.badge{background:#e7f7ee}
+
+<style>
+#designPreview{position:fixed;inset:0;background:#f3f7f4;z-index:9999;overflow:auto;padding:20px 16px 100px;display:none}
+#designPreview .dpWrap{max-width:430px;margin:auto}
+#designPreview .dpTop{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px}
+#designPreview .dpLogo{font-weight:1000;letter-spacing:2px}
+#designPreview .dpLogo span{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:11px;background:#dff7e9;color:#168a58;margin-right:7px}
+#designPreview .dpClose{border:0;background:#fff;border:1px solid #dceae2;border-radius:12px;padding:10px 12px;font-weight:900;color:#17352a}
+#designPreview h2{font-size:30px;line-height:1.05;margin:8px 0}
+#designPreview .dpSub{color:#70857c;font-size:13px;margin-bottom:18px}
+#designPreview .dpSection{font-size:11px;font-weight:1000;letter-spacing:1.4px;color:#638076;margin:20px 2px 9px}
+#designPreview .dpCard{background:#fff;border:1px solid #dceae2;border-radius:24px;padding:18px;box-shadow:0 12px 30px #2b624815}
+#designPreview .dpEnergy{background:linear-gradient(145deg,#fff,#effaf4);position:relative;overflow:hidden}
+#designPreview .dpEnergy:after{content:"";position:absolute;width:150px;height:150px;border-radius:50%;right:-70px;top:-80px;background:#dff7e9}
+#designPreview .dpEnergyNum{font-size:52px;font-weight:1000;line-height:1;margin:10px 0 3px}
+#designPreview .dpMuted{font-size:12px;color:#70857c}
+#designPreview .dpBar{height:9px;background:#e6efe9;border-radius:99px;overflow:hidden;margin-top:14px}.dpBar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#35b978,#77dba5)}
+#designPreview .dpQuest{display:flex;gap:12px;align-items:center}
+#designPreview .dpIcon{width:48px;height:48px;border-radius:16px;background:#e4f7ec;display:grid;place-items:center;font-size:24px}
+#designPreview .dpGrow{flex:1}
+#designPreview .dpTitle{font-weight:950}.dpReward{font-weight:1000;color:#168a58}
+#designPreview .dpApp{display:flex;align-items:center;gap:11px;padding:12px 0;border-bottom:1px solid #edf2ef}.dpApp:last-child{border-bottom:0}
+#designPreview .dpAppIcon{width:40px;height:40px;border-radius:13px;background:#f0f6f2;display:grid;place-items:center}
+#designPreview .dpLock{text-align:center;padding:28px 18px}
+#designPreview .dpLockIcon{width:78px;height:78px;border-radius:28px;background:#e0f7e9;display:grid;place-items:center;font-size:36px;margin:0 auto 16px;box-shadow:0 14px 30px #35b97822}
+#designPreview .dpLock h3{font-size:25px;margin:5px 0}.dpLock p{color:#70857c;font-size:13px;line-height:1.5}
+#designPreview .dpChallenge{display:flex;align-items:center;gap:12px;text-align:left;background:#f8fbf9;border:1px solid #dceae2;border-radius:18px;padding:13px;margin-top:10px}
+#designPreview .dpPill{font-size:10px;font-weight:1000;background:#e7f7ee;color:#168a58;border-radius:999px;padding:6px 8px}
+#designPreview .dpRewardScreen{text-align:center;background:linear-gradient(145deg,#fff,#eef9f2)}
+#designPreview .dpCheck{width:84px;height:84px;margin:4px auto 15px;border-radius:30px;background:#35b978;display:grid;place-items:center;font-size:45px;color:#073c28;box-shadow:0 16px 35px #35b97835}
+#designPreview .dpTime{font-size:44px;font-weight:1000;margin:8px 0;color:#17352a}
+#designPreview .dpNav{position:sticky;bottom:8px;background:#ffffffed;border:1px solid #dceae2;border-radius:20px;padding:9px;display:flex;justify-content:space-around;box-shadow:0 12px 30px #2b624822;backdrop-filter:blur(10px)}
+#designPreview .dpNav span{text-align:center;font-size:10px;font-weight:900;color:#70857c}.dpNav b{display:block;font-size:18px;margin-bottom:2px}.dpNav .on{color:#25a86c}
+#openDesignPreview{margin-top:12px;width:100%;border:0;border-radius:16px;padding:14px;background:#35b978;color:#073c28;font-weight:1000;font-size:14px}
+</style>
+</style>
+</head>
+<body>
+<div id="designPreview">
+  <div class="dpWrap">
+    <div class="dpTop"><div class="dpLogo"><span>R</span>RECLAIM</div><button class="dpClose" onclick="closeDP()">✕</button></div>
+    <div class="eyebrow">WORLD-CLASS MOBILE DESIGN</div>
+    <h2>Earn your<br>screen time.</h2>
+    <div class="dpSub">A preview of the final RECLAIM experience.</div>
+
+    <div class="dpSection">HOME</div>
+    <div class="dpCard dpEnergy">
+      <div class="dpMuted">TODAY'S ENERGY</div>
+      <div class="dpEnergyNum">32 ⚡</div>
+      <div class="dpMuted">2h 18m screen time · 68% of goal</div>
+      <div class="dpBar"><i style="width:68%"></i></div>
+    </div>
+
+    <div class="dpSection">TODAY'S QUEST</div>
+    <div class="dpCard dpQuest"><div class="dpIcon">🌱</div><div class="dpGrow"><div class="dpTitle">Touch Grass</div><div class="dpMuted">10-minute screen-free walk</div></div><div class="dpReward">+4 ⚡</div></div>
+
+    <div class="dpSection">SOCIAL TIME</div>
+    <div class="dpCard">
+      <div class="dpApp"><div class="dpAppIcon">◎</div><div class="dpGrow"><b>Instagram</b><div class="dpMuted">28 / 30 min</div><div class="dpBar"><i style="width:93%"></i></div></div></div>
+      <div class="dpApp"><div class="dpAppIcon">▶</div><div class="dpGrow"><b>YouTube</b><div class="dpMuted">35 / 45 min</div><div class="dpBar"><i style="width:78%"></i></div></div></div>
+    </div>
+
+    <div class="dpSection">WHEN TIME RUNS OUT</div>
+    <div class="dpCard dpLock">
+      <div class="dpLockIcon">🔒</div><h3>Instagram is locked</h3><p>You've used your 30-minute allowance.<br>Earn 15 more minutes.</p>
+      <div class="dpChallenge"><div class="dpIcon">💪</div><div class="dpGrow"><b>10 Push-ups</b><div class="dpMuted">Physical · Camera verified</div></div><span class="dpPill">+3 ⚡</span></div>
+      <div class="dpChallenge"><div class="dpIcon">🧠</div><div class="dpGrow"><b>Memory Challenge</b><div class="dpMuted">Mental · 30 seconds</div></div><span class="dpPill">+2 ⚡</span></div>
+      <div class="dpChallenge"><div class="dpIcon">🚶</div><div class="dpGrow"><b>500 Steps</b><div class="dpMuted">Movement · Sensor verified</div></div><span class="dpPill">+4 ⚡</span></div>
+    </div>
+
+    <div class="dpSection">REWARD</div>
+    <div class="dpCard dpRewardScreen">
+      <div class="dpCheck">✓</div>
+      <div class="dpMuted">CHALLENGE VERIFIED</div>
+      <h3>You've earned your time.</h3>
+      <div class="dpTime">15:00</div>
+      <div class="dpMuted">Instagram unlocked · +3 ⚡</div>
+    </div>
+
+    <div class="dpSection">PROGRESS</div>
+    <div class="dpCard">
+      <div style="display:flex;justify-content:space-between;align-items:center"><div><b>🔥 6 day streak</b><div class="dpMuted">Keep reclaiming your time.</div></div><div style="font-size:26px">🏆</div></div>
+      <div class="dpBar" style="margin-top:15px"><i style="width:72%"></i></div>
+    </div>
+
+    <div class="dpNav"><span class="on"><b>⌂</b>Home</span><span><b>⚡</b>Challenges</span><span><b>◉</b>Progress</span><span><b>☻</b>You</span></div>
+  </div>
+</div>
+
+<div class="app">
+<header><div class="brand"><div class="mark">R</div>RECLAIM</div><button class="bell">♧</button></header>
+
+<main id="home" class="screen active">
+<div class="greet">GOOD EVENING, ADITYA 👋</div><div class="name">Aditya</div><div class="quote">✦ Small actions. Big freedom.</div><div style="display:flex;align-items:center;gap:9px;margin:14px 0 2px">
+<div style="width:8px;height:8px;border-radius:50%;background:#38b878;box-shadow:0 0 0 6px #38b87818,0 0 18px #38b87866"></div>
+<div style="font-size:11px;font-weight:800;color:#527167">YOUR DAY IS 18% BETTER THAN YESTERDAY</div>
+</div>
+
+<section class="energy">
+<div class="energyTop"><span class="label">ENERGY BALANCE</span><span class="label green">NEXT REWARD 50 ⚡</span></div>
+<div class="ring"><div class="ringIn"><b id="energy">32</b><span>/ 50 ENERGY</span></div></div>
+<div class="earnrow"><div><b class="green">+ Earn</b>Do activities</div><div><b>− Spend</b>Use apps</div></div>
+<button class="primary" onclick="openLock()">⚡ EARN SCREEN TIME</button>
+</section>
+
+<div class="section"><b>TODAY OVERVIEW</b><span>↓ 28% vs yesterday</span></div>
+<div class="stats"><div class="mini"><div class="num">2h 15m</div><div class="small">SCREEN TIME</div></div><div class="mini"><div class="num">24</div><div class="small">CHALLENGES</div></div></div>
+
+<div class="section"><b>DAILY QUEST</b><span>1 of 3 complete</span></div>
+<div class="card" style="background:linear-gradient(135deg,#effaf3,#ffffff);border-color:#cce9d9">
+<div style="display:flex;gap:12px;align-items:center">
+<div style="width:48px;height:48px;border-radius:16px;background:#d9f6e6;display:grid;place-items:center;font-size:25px">🌱</div>
+<div style="flex:1"><b>Touch Grass 🌱</b><div class="small">Take a 10-minute screen-free walk</div>
+<div class="bar" style="width:100%;margin-top:9px"><i style="width:60%"></i></div></div><b class="green">+4 ⚡</b></div></div>
+<div class="section"><b>MOST USED APPS</b><span>See all</span></div>
+<div class="card">
+<div class="appRow"><div class="appIcon">◎</div><div><div class="appName">Instagram</div><div class="small">45 min / 30 min</div></div><div class="appRight"><b class="locked">LOCKED</b><div class="bar"><i style="width:100%"></i></div></div></div>
+<div class="appRow"><div class="appIcon">▶</div><div><div class="appName">YouTube</div><div class="small">32 min / 45 min</div></div><div class="appRight"><b>13m left</b><div class="bar"><i style="width:71%"></i></div></div></div>
+<div class="appRow"><div class="appIcon">🎮</div><div><div class="appName">Games</div><div class="small">18 min / 30 min</div></div><div class="appRight"><b>12m left</b><div class="bar"><i style="width:60%"></i></div></div></div>
+</div>
+<button class="secondary" onclick="openLock()">🔒 Simulate Instagram lock</button>
+</main>
+
+<main id="challenges" class="screen">
+<div class="section"><b>CHOOSE A CHALLENGE</b><span>+ ENERGY</span></div>
+<div class="quote">Move. Think. Live. Then scroll.</div>
+<div class="section"><b>PHYSICAL</b><span>5 challenges</span></div>
+<div class="card" id="challengeList">
+<div class="challenge" onclick="exercise('Push-ups',10,3,'💪')"><div class="chIcon">💪</div><div class="chText"><b>Push-ups</b><span>10 reps · Camera verified</span></div><strong class="green">+3 ⚡</strong></div>
+<div class="challenge" onclick="exercise('Squats',15,3,'🏋️')"><div class="chIcon">🏋️</div><div class="chText"><b>Squats</b><span>15 reps · Camera verified</span></div><strong class="green">+3 ⚡</strong></div>
+<div class="challenge" onclick="exercise('Plank',30,3,'🧘')"><div class="chIcon">🧘</div><div class="chText"><b>Plank</b><span>30 seconds · Timer verified</span></div><strong class="green">+3 ⚡</strong></div>
+<div class="challenge" onclick="exercise('Jumping Jacks',20,3,'🤸')"><div class="chIcon">🤸</div><div class="chText"><b>Jumping Jacks</b><span>20 reps · Camera verified</span></div><strong class="green">+3 ⚡</strong></div>
+</div>
+<div class="section"><b>MENTAL</b><span>5 challenges</span></div>
+<div class="card">
+<div class="challenge" onclick="memory()"><div class="chIcon">🧠</div><div class="chText"><b>Memory Test</b><span>Medium · 8 digits</span></div><strong class="green">+2 ⚡</strong></div>
+<div class="challenge" onclick="math()"><div class="chIcon">🔢</div><div class="chText"><b>Mental Math</b><span>Quick calculation</span></div><strong class="green">+2 ⚡</strong></div>
+<div class="challenge" onclick="complete('Breathing reset',2)"><div class="chIcon">🌬️</div><div class="chText"><b>2-Minute Reset</b><span>Breathing exercise</span></div><strong class="green">+2 ⚡</strong></div>
+</div>
+</main>
+
+<main id="stats" class="screen">
+<div class="section"><b>YOUR PROGRESS</b><span>THIS WEEK</span></div>
+<div class="card"><div class="stats"><div><div class="small">SCREEN TIME</div><div class="num">16h 45m</div></div><div><div class="small">ENERGY EARNED</div><div class="num">145 ⚡</div></div></div><div style="height:190px;display:flex;align-items:end;gap:8px;padding-top:20px"><script>for(let h of [48,70,88,110,83,60,92])document.write('<i style="height:'+h+'px;flex:1;background:linear-gradient(#69f0b0,#287e5d);border-radius:8px 8px 2px 2px"></i>')</script></div><div class="small" style="display:flex;justify-content:space-between"><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span></div></div>
+<div class="section"><b>ACHIEVEMENTS</b></div>
+<div class="card">
+<div class="achievement"><div class="badge">🔥</div><div><b>7-Day Streak</b><div class="small">Keep going · 7 days</div></div></div>
+<div class="achievement"><div class="badge">💪</div><div><b>Push-up Pro</b><div class="small">100 total push-ups</div></div></div>
+<div class="achievement"><div class="badge">🌿</div><div><b>Focus Master</b><div class="small">Reduced screen time by 20%</div></div></div>
+</div>
+</main>
+
+<main id="profile" class="screen">
+<div class="section"><b>PROFILE & SETTINGS</b></div>
+<div class="card"><div class="achievement"><div class="badge">👤</div><div><b>Aditya</b><div class="small">RECLAIM member · 🔥 6 day streak</div></div></div></div>
+<div class="section"><b>APP CONTROL</b></div><div class="card">
+<div class="achievement"><div class="badge">⏱</div><div><b>Daily Screen-Time Goal</b><div class="small">2h 30m</div></div></div>
+<div class="achievement"><div class="badge">🔒</div><div><b>Blocked Apps</b><div class="small">Instagram · YouTube · Games</div></div></div>
+<div class="achievement"><div class="badge">🎯</div><div><b>Challenge Difficulty</b><div class="small">Medium</div></div></div>
+</div>
+<div class="section"><b>HOW IT WORKS</b></div><div class="card"><p class="small" style="font-size:13px;line-height:1.7">RECLAIM turns screen time into a reward. When a controlled app reaches its limit, complete a physical, mental, or real-world challenge. The full Android version verifies activities with the camera and sensors.</p></div>
+</main>
+
+<nav>
+<button class="active" onclick="go('home',this)"><span class="navIcon">⌂</span>Home</button>
+<button onclick="go('challenges',this)"><span class="navIcon">♧</span>Challenges</button>
+<button onclick="openLock()" class="plus"><span class="navIcon">⚡</span>Earn</button>
+<button onclick="go('stats',this)"><span class="navIcon">▥</span>Stats</button>
+<button onclick="go('profile',this)"><span class="navIcon">◉</span>Profile</button>
+</nav>
+</div>
+
+<div class="overlay" id="lock"><div class="sheet"><button class="x" onclick="closeLayer('lock')">×</button><div class="lockIcon">🔒</div><h1>Instagram is Locked</h1><p class="small" style="font-size:13px;line-height:1.5">You've used Instagram for 30 minutes today. Complete one challenge to unlock <b style="color:var(--mint)">15 minutes</b>.</p><div class="reward"><div><b>+15</b><span class="small">MINUTES</span></div><div><b>+5 ⚡</b><span class="small">ENERGY</span></div></div><button class="primary" onclick="closeLayer('lock');go('challenges',document.querySelectorAll('nav button')[1])">CHOOSE CHALLENGE</button><button class="secondary" onclick="closeLayer('lock')">NOT NOW</button></div></div>
+
+<div class="overlay" id="activity"><div class="sheet"><button class="x" onclick="closeLayer('activity')">×</button><div id="activityBody"></div></div></div>
+<div class="overlay" id="success"><div class="sheet"><div class="result"><div style="font-size:13px;font-weight:900;letter-spacing:2px;color:#38b878">REAL LIFE → DIGITAL REWARD</div>
+<div class="check">✓</div><h1>Challenge Completed!</h1><p class="small">You earned time for doing something real.</p><div class="reward"><div><b>+15</b><span class="small">MINUTES</span></div><div><b>+5 ⚡</b><span class="small">ENERGY</span></div></div><button class="primary" onclick="closeLayer('success')">OPEN INSTAGRAM</button><button class="secondary" onclick="closeLayer('success')">BACK TO HOME</button></div></div></div>
+
+<script>
+const $=x=>document.getElementById(x);
+function go(id,btn){document.querySelectorAll('.screen').forEach(x=>x.classList.remove('active'));$(id).classList.add('active');document.querySelectorAll('nav button').forEach(x=>x.classList.remove('active'));btn.classList.add('active');scrollTo(0,0)}
+function openLock(){$('lock').style.display='flex'} function closeLayer(id){$(id).style.display='none'}
+function addEnergy(n){let e=+$('energy').textContent;$('energy').textContent=Math.min(50,e+n)}
+function success(name,n){addEnergy(n);closeLayer('activity');$('success').style.display='flex'}
+function complete(name,n){success(name,n)}
+function exercise(name,target,reward,icon){
+$('activityBody').innerHTML='<div class="exercise"><div style="font-size:50px">'+icon+'</div><h1>'+name+'</h1><div class="small">Camera verification prototype</div><div class="camera">'+icon+'</div><div class="rep" id="count">0 / '+target+'</div><div class="hint">In the real Android app, your camera will detect valid repetitions automatically.</div><button class="primary" onclick="simulate('+target+',\\''+name+'\\','+reward+')">SIMULATE VERIFIED REPS</button><button class="secondary" onclick="closeLayer(\\'activity\\')">CANCEL</button></div>';
+$('activity').style.display='flex'}
+function simulate(target,name,reward){let c=0;let el=$('count');let t=setInterval(()=>{c++;el.textContent=c+' / '+target;if(c>=target){clearInterval(t);success(name,reward)}},90)}
+function memory(){$('activityBody').innerHTML='<div><div style="font-size:50px">🧠</div><h1>Memory Test</h1><p class="small">Remember this sequence for 5 seconds.</p><div class="card" style="text-align:center;font-size:28px;letter-spacing:12px;color:var(--mint);margin:18px 0">7 2 9 4 1 6 3 8</div><button class="primary" onclick="memoryInput()">I'M READY</button></div>';$('activity').style.display='flex'}
+function memoryInput(){$('activityBody').innerHTML='<div><h1>Repeat the sequence</h1><input id="answer" class="input" inputmode="numeric" placeholder="Enter 72941638"><button class="primary" onclick="checkMemory()">VERIFY</button><button class="secondary" onclick="closeLayer(\\'activity\\')">CANCEL</button></div>'}
+function checkMemory(){if($('answer').value==='72941638')success('Memory',2);else alert('Not quite — try again.')}
+function math(){$('activityBody').innerHTML='<div><div style="font-size:50px">🔢</div><h1>Mental Math</h1><p class="small">No calculator. Solve:</p><div class="card" style="font-size:34px;text-align:center;margin:18px 0">37 × 8 = ?</div><input id="answer" class="input" inputmode="numeric" placeholder="Your answer"><button class="primary" onclick="checkMath()">VERIFY</button><button class="secondary" onclick="closeLayer(\\'activity\\')">CANCEL</button></div>';$('activity').style.display='flex'}
+function checkMath(){if($('answer').value==='296')success('Mental Math',2);else alert('Try again.')}
+</script>
+<script>function closeDP(){document.getElementById("designPreview").style.display="none"}</script></body>
+</html>
